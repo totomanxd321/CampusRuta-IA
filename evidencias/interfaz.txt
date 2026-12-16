@@ -1,0 +1,3 @@
+1360 px OK | BFS, Dijkstra, clasificación, registro, doble atención, búsqueda, doble reversión, reinicio y ancho.
+390 px OK | BFS, Dijkstra, clasificación, registro, doble atención, búsqueda, doble reversión, reinicio y ancho.
+810 px OK | BFS, Dijkstra, clasificación, registro, doble atención, búsqueda, doble reversión, reinicio y ancho.

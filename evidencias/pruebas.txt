@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: Lista simple · inserción, búsqueda y recorrido
+ok 1 - Lista simple · inserción, búsqueda y recorrido
+  ---
+  duration_ms: 2.2207
+  type: 'test'
+  ...
+# Subtest: Lista · eliminar cabeza, centro, cola y reinsertar
+ok 2 - Lista · eliminar cabeza, centro, cola y reinsertar
+  ---
+  duration_ms: 0.1423
+  type: 'test'
+  ...
+# Subtest: Cola FIFO · conserva el orden y permite reponer al inicio
+ok 3 - Cola FIFO · conserva el orden y permite reponer al inicio
+  ---
+  duration_ms: 0.1666
+  type: 'test'
+  ...
+# Subtest: Pila LIFO · cima sin extracción y orden inverso
+ok 4 - Pila LIFO · cima sin extracción y orden inverso
+  ---
+  duration_ms: 0.1105
+  type: 'test'
+  ...
+# Subtest: Suma recursiva · caso vacío y fila
+ok 5 - Suma recursiva · caso vacío y fila
+  ---
+  duration_ms: 0.1239
+  type: 'test'
+  ...
+# Subtest: Merge sort · empate estable y vector original intacto
+ok 6 - Merge sort · empate estable y vector original intacto
+  ---
+  duration_ms: 0.1431
+  type: 'test'
+  ...
+# Subtest: Matriz · totales iniciales y clasificación de turnos
+ok 7 - Matriz · totales iniciales y clasificación de turnos
+  ---
+  duration_ms: 0.2085
+  type: 'test'
+  ...
+# Subtest: BFS · ruta mínima en dos tramos y predecesores
+ok 8 - BFS · ruta mínima en dos tramos y predecesores
+  ---
+  duration_ms: 0.3594
+  type: 'test'
+  ...
+# Subtest: Dijkstra · tres tramos de dos minutos
+ok 9 - Dijkstra · tres tramos de dos minutos
+  ---
+  duration_ms: 0.18
+  type: 'test'
+  ...
+# Subtest: Ruta · origen igual al destino y nodo aislado
+ok 10 - Ruta · origen igual al destino y nodo aislado
+  ---
+  duration_ms: 0.2009
+  type: 'test'
+  ...
+# Subtest: Grafo · pesos inválidos y lugares desconocidos
+ok 11 - Grafo · pesos inválidos y lugares desconocidos
+  ---
+  duration_ms: 0.2551
+  type: 'test'
+  ...
+# Subtest: Validación cruzada · 49 pares frente a Floyd-Warshall con y sin pesos
+ok 12 - Validación cruzada · 49 pares frente a Floyd-Warshall con y sin pesos
+  ---
+  duration_ms: 1.0189
+  type: 'test'
+  ...
+# Subtest: Árbol · las cinco hojas producen servicios diferenciados
+ok 13 - Árbol · las cinco hojas producen servicios diferenciados
+  ---
+  duration_ms: 0.0742
+  type: 'test'
+  ...
+# Subtest: Datos rechazados · el estado y el correlativo permanecen intactos
+ok 14 - Datos rechazados · el estado y el correlativo permanecen intactos
+  ---
+  duration_ms: 0.5007
+  type: 'test'
+  ...
+# Subtest: Atender y deshacer en vacío no modifica datos
+ok 15 - Atender y deshacer en vacío no modifica datos
+  ---
+  duration_ms: 0.1263
+  type: 'test'
+  ...
+# Subtest: Integración · dos atenciones y reversión dejan la ficha correcta en espera
+ok 16 - Integración · dos atenciones y reversión dejan la ficha correcta en espera
+  ---
+  duration_ms: 0.1631
+  type: 'test'
+  ...
+# Subtest: Deshacer dos veces preserva FIFO, incluso con fichas nuevas
+ok 17 - Deshacer dos veces preserva FIFO, incluso con fichas nuevas
+  ---
+  duration_ms: 0.1319
+  type: 'test'
+  ...
+# Subtest: 500 operaciones deterministas · conservación de fichas y atenciones
+ok 18 - 500 operaciones deterministas · conservación de fichas y atenciones
+  ---
+  duration_ms: 7.1435
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 74.7634
