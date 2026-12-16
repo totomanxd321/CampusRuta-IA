@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusRuta IA · Orientación y servicios</title><style>
+*{box-sizing:border-box}
+:root{font:16px "Segoe UI",Arial,sans-serif;color:#132f33;background:#f4f6f3;--verde:#036856;--linea:#d6e0db}
+body,h1,h2,p,fieldset{margin:0}header{background:#103b38;color:white}
+.bar,main{max-width:1240px;padding:0 32px;margin:auto}
+.bar,.bar strong,nav,.cab,.intro,.dos,footer,.ruta,.ficha,.barra{display:flex;align-items:center;gap:12px}
+.bar,.intro,.cab,footer,.ficha{justify-content:space-between}
+.bar{min-height:76px}.bar strong{font-size:23px;letter-spacing:-.8px}.bar em{font-style:normal;color:#a8ecd6;margin-left:-6px}
+button,select,input{font:inherit;accent-color:var(--verde)}
+button{border:0;background:#e5f1ec;color:var(--verde);font-weight:600;border-radius:8px;padding:11px 15px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:hover:enabled{filter:brightness(.92)}
+:focus-visible{outline:3px solid #ea9b24;outline-offset:2px}
+nav{gap:2px}nav button{background:transparent;color:#d6ece5;font-size:15px}nav button[aria-pressed=true]{background:#2b5752;color:white}
+#cuenta{color:#ffd38c;margin-left:4px}.demo{color:#c2ded5;font-size:14px}
+.intro{margin:30px 0 24px;align-items:end}.intro p{margin-bottom:6px}
+small{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--verde);font-weight:700}
+h1{font-size:clamp(29px,3.3vw,41px);letter-spacing:-1.4px;margin-top:4px;line-height:1.2}
+h2{font-size:21px;letter-spacing:-.5px}p{color:#4a6262;line-height:1.5;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(335px, .96fr) minmax(0,2fr);gap:22px}.igual{grid-template-columns:1fr 1fr}
+.panel{border:1px solid var(--linea);border-radius:17px;background:white;box-shadow:0 4px 12px #15333304;padding:24px;min-width:0}
+label,legend{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+select,#buscar{width:100%;border:1px solid #b5c9c1;background:#fcfefd;border-radius:8px;color:#173531;padding:10px;font-size:15px}
+.dos{margin:16px 0;gap:10px}.dos div:first-child{flex:1.35}.dos div:last-child{flex:1}
+.reco{margin:17px 0;background:#e7f5ee;padding:16px 17px;border-radius:10px}
+.reco h2{margin:5px 0;font-size:20px}.reco p{font-size:14px}
+fieldset{border:0;min-width:0;padding:0}
+.ruta{gap:8px;font-weight:400;padding:10px 9px;border:1px solid var(--linea);border-radius:8px;cursor:pointer}
+.ruta:has(:checked){border-color:#00836c;background:#f4fbf8}.ruta b{margin-left:auto;color:var(--verde)}
+.principal{display:flex;justify-content:space-between;align-items:center;background:var(--verde);color:white;width:100%;margin-top:11px;padding:14px 17px}
+.mapa{display:flex;flex-direction:column;padding:0;overflow:hidden}.mapa .cab{padding:22px 25px}
+.cab b{color:#035e50;font-size:18px;white-space:nowrap}
+#plano{width:100%;flex:1;background:#eef3ed;display:block;min-height:0}
+.pie{padding:18px 25px}.pie p{margin:5px 0;color:#163d37;font-size:18px;font-weight:600}.nota,footer{color:#4b6361;font-size:14px;line-height:1.5}
+footer{padding:15px 0 23px;flex-wrap:wrap;gap:3px}#aviso:not(:empty){background:#fff0cc;padding:12px 16px;border-radius:10px;margin-top:14px}
+.igual h2+p,.igual .cab+p{margin-top:8px}.lista{max-height:215px;overflow:auto;margin:12px 0}
+.ficha{padding:10px 2px;border-bottom:1px solid var(--linea);font-size:14px}.ficha strong{font-size:16px}.ficha span{text-align:right}
+.historial{margin:24px 0 16px}.historial button{font-size:14px}
+.tabla{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;margin:17px 0}
+th,td{border-bottom:1px solid var(--linea);padding:12px 8px;font-size:15px}
+th:first-child{text-align:left}thead{color:#345951;background:#f1f6f4}td:last-child{font-weight:bold}
+.ranking{margin:10px 0 20px}.barra{margin-bottom:16px}.barra span{width:68px}.barra i{background:#239882;border-radius:4px;height:14px}.barra div{flex:1;background:#ecf3ef;border-radius:4px}.barra i{display:block}
+@media(max-width:920px){.bar,main{padding:0 17px}.grid{gap:14px}.demo,.intro p{display:none}.panel:not(.mapa){padding:17px}.igual{grid-template-columns:1fr}.mapa .cab{padding:18px}.pie{padding:16px}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.bar{padding-top:13px;flex-wrap:wrap;justify-content:center;padding-bottom:12px;gap:8px}.intro{margin:20px 0 15px}.intro button{font-size:13px;padding:9px}.mapa .cab h2{font-size:18px}nav button{font-size:14px}.pie p{font-size:16px}th,td{font-size:13px;padding:10px 5px}.cab{flex-wrap:wrap}.historial{gap:6px}footer{font-size:12px}}
+
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25V10Q5 5 10 5H22V22H14" fill="none" stroke="#a8ecd6" stroke-width="3.5"/><g fill="#ffca71"><circle cx="5" cy="25" r="4"/><circle cx="22" cy="5" r="4"/></g></svg>CampusRuta <em>IA</em></strong>
+  <nav><button id="plan" aria-pressed="true">Planificador</button><button id="gestion" aria-pressed="false">Atención y flujo <span id="cuenta">0</span></button></nav>
+  <span class="demo">Campus simulado</span>
+</div></header>
+<main>
+<section id="vistaPlan">
+<div class="intro"><div><small>01 / Orientación</small><h1>¿A dónde necesitas ir?</h1></div><p>Elige tu consulta y compara dos rutas por el campus.</p></div>
+<div class="grid">
+<form id="formulario" class="panel">
+<label for="origen">Punto de partida</label><select id="origen"></select>
+<div class="dos"><div><label for="tipo">Consulta</label><select id="tipo"></select></div><div><label for="turno">Turno</label><select id="turno"></select></div></div>
+<div id="campoNivel"><label for="nivel">Complejidad de la consulta</label><select id="nivel"></select></div>
+<div class="reco"><small>Servicio recomendado</small><h2 id="servicio"></h2><p id="razon"></p></div>
+<fieldset><legend>Preferencia de ruta</legend>
+<label class="ruta"><input type="radio" name="criterio" value="bfs" checked>Menos tramos <b id="datoBfs"></b></label>
+<label class="ruta"><input type="radio" name="criterio" value="minutos">Menos minutos <b id="datoMin"></b></label></fieldset>
+<button class="principal" type="submit">Registrar solicitud <span aria-hidden="true">→</span></button>
+</form>
+<article class="panel mapa"><div class="cab"><h2 id="trayecto"></h2><b id="tiempo"></b></div>
+<svg id="plano" role="img" aria-label="Plano del campus con la ruta seleccionada" viewBox="0 0 730 374"></svg>
+<div class="pie"><small id="metodo"></small><p id="ruta"></p><div class="nota" id="orden"></div></div>
+</article>
+</div></section>
+<section id="vistaGestion" hidden>
+<div class="intro"><div><small>02 / Registro de servicios</small><h1>Atención y flujo</h1></div><button id="volver">+ Nueva solicitud</button></div>
+<div class="grid igual">
+<article class="panel"><h2>Cola de espera</h2><p>Las fichas se atienden en orden de llegada.</p>
+<div id="cola" class="lista"></div>
+<button class="principal" id="atender">Atender siguiente</button>
+<div class="cab historial"><h2>Historial de hoy</h2><button id="deshacer">Deshacer última</button></div>
+<label for="buscar">Buscar por número de ficha</label><input id="buscar" type="number" placeholder="Todas las atenciones" min="1">
+<div id="historial" class="lista"></div></article>
+<article class="panel"><div class="cab"><h2>Flujo por turno</h2><b id="total"></b></div>
+<p>Base de 66 atenciones simuladas más las de esta sesión.</p>
+<div class="tabla"><table><thead><tr><th>Turno</th><th>Acad.</th><th>Adm.</th><th>Salud</th><th>Total</th></tr></thead><tbody id="filas"></tbody></table></div>
+<h2 class="ranking">Demanda por turno</h2><div id="ranking"></div>
+<p class="nota">Merge sort ordena de mayor a menor. En empates conserva el orden del día.</p>
+</article></div>
+</section>
+<div id="aviso" role="status" aria-live="polite"></div>
+<footer>Datos ficticios · Los cambios duran hasta recargar la página. <span>Los números del plano indican minutos a pie.</span></footer>
+</main><script>
+'use strict';
+// El navegador y la consola ejecutan el mismo motor sin dependencias externas.
+const Campus = (() => {
+  class ListaEnlazada {
+    constructor() { this.primero = this.ultimo = null; this.longitud = 0; }
+    insertar(dato) {
+      const nodo = { dato, siguiente: null };
+      if (this.ultimo) this.ultimo.siguiente = nodo;
+      else this.primero = nodo;
+      this.ultimo = nodo;
+      this.longitud++;
+    }
+    buscar(id) {
+      for (let n = this.primero; n; n = n.siguiente)
+        if (n.dato.id === id) return n.dato;
+      return null;
+    }
+    eliminar(id) {
+      let previo = null;
+      for (let n = this.primero; n; n = n.siguiente) {
+        if (n.dato.id === id) {
+          if (previo) previo.siguiente = n.siguiente;
+          else this.primero = n.siguiente;
+          if (n === this.ultimo) this.ultimo = previo;
+          this.longitud--;
+          return n.dato;
+        }
+        previo = n;
+      }
+      return null;
+    }
+    recorrer() {
+      const datos = [];
+      for (let n = this.primero; n; n = n.siguiente) datos.push(n.dato);
+      return datos;
+    }
+  }
+
+  class Cola {
+    constructor() { this.lista = new ListaEnlazada(); }
+    get longitud() { return this.lista.longitud; }
+    encolar(dato) { this.lista.insertar(dato); }
+    desencolar() {
+      const nodo = this.lista.primero;
+      if (!nodo) return null;
+      this.lista.primero = nodo.siguiente;
+      if (--this.lista.longitud === 0) this.lista.ultimo = null;
+      return nodo.dato;
+    }
+    // Reponer una atención anulada conserva la posición original del turno.
+    reponer(dato) {
+      const nodo = { dato, siguiente: this.lista.primero };
+      this.lista.primero = nodo;
+      if (!this.lista.ultimo) this.lista.ultimo = nodo;
+      this.lista.longitud++;
+    }
+    recorrer() { return this.lista.recorrer(); }
+  }
+  class Pila {
+    constructor() { this.datos = []; }
+    apilar(dato) { this.datos.push(dato); }
+    desapilar() { return this.datos.pop() ?? null; }
+    cima() { return this.datos.at(-1) ?? null; }
+  }
+
+  function sumaRecursiva(fila, i = 0) {
+    if (i === fila.length) return 0;
+    return fila[i] + sumaRecursiva(fila, i + 1);
+  }
+  function mergeSort(datos, comparar) {
+    if (datos.length <= 1) return datos.slice();
+    const mitad = Math.floor(datos.length / 2);
+    const a = mergeSort(datos.slice(0, mitad), comparar);
+    const b = mergeSort(datos.slice(mitad), comparar);
+    const salida = [];
+    let i = 0, j = 0;
+    // Tomar primero la izquierda en los empates conserva el orden original.
+    while (i < a.length && j < b.length)
+      salida.push(comparar(a[i], b[j]) <= 0 ? a[i++] : b[j++]);
+    return salida.concat(a.slice(i), b.slice(j));
+  }
+
+  class Grafo {
+    constructor(lugares, caminos) {
+      this.vecinos = new Map(lugares.map(x => [x, new Map()]));
+      for (const [a, b, minutos] of caminos) {
+        if (!this.vecinos.has(a) || !this.vecinos.has(b) || a === b ||
+            !Number.isFinite(minutos) || minutos <= 0) throw Error('Tramo inválido');
+        this.vecinos.get(a).set(b, minutos);
+        this.vecinos.get(b).set(a, minutos);
+      }
+    }
+    ruta(origen, destino, criterio = 'bfs') {
+      if (!this.vecinos.has(origen) || !this.vecinos.has(destino)) throw Error('Lugar desconocido');
+      if (!['bfs', 'minutos'].includes(criterio)) throw Error('Criterio inválido');
+      const anterior = new Map([[origen, null]]);
+      const orden = [];
+      if (criterio === 'bfs') {
+        const cola = new Cola();
+        cola.encolar(origen);
+        while (cola.longitud) {
+          const actual = cola.desencolar();
+          orden.push(actual);
+          if (actual === destino) break;
+          for (const v of this.vecinos.get(actual).keys()) {
+            if (anterior.has(v)) continue;
+            anterior.set(v, actual);
+            cola.encolar(v);
+          }
+        }
+      } else {
+        // Dijkstra con selección lineal. Todos los tiempos son positivos.
+        const pendientes = new Set(this.vecinos.keys());
+        const distancia = new Map([[origen, 0]]);
+        while (pendientes.size) {
+          let actual, menor = Infinity;
+          for (const v of pendientes) {
+            if (distancia.get(v) < menor) { actual = v; menor = distancia.get(v); }
+          }
+          if (actual === undefined) break;
+          pendientes.delete(actual);
+          orden.push(actual);
+          if (actual === destino) break;
+          for (const [v, peso] of this.vecinos.get(actual)) {
+            if (menor + peso < (distancia.get(v) ?? Infinity)) {
+              distancia.set(v, menor + peso);
+              anterior.set(v, actual);
+            }
+          }
+        }
+      }
+      if (!anterior.has(destino)) return null;
+      const camino = [];
+      for (let v = destino; v !== null; v = anterior.get(v)) camino.push(v);
+      camino.reverse();
+      let minutos = 0;
+      for (let i = 1; i < camino.length; i++)
+        minutos += this.vecinos.get(camino[i - 1]).get(camino[i]);
+      return { camino, minutos, tramos: camino.length - 1, orden };
+    }
+  }
+
+  const lugares = ['Entrada','Biblioteca','Plaza','Rectorado','Tutorías','Laboratorio','Tópico'];
+  const caminos = [
+    ['Entrada','Rectorado',5], ['Entrada','Plaza',2], ['Entrada','Biblioteca',4],
+    ['Rectorado','Tópico',3], ['Plaza','Laboratorio',2], ['Laboratorio','Tópico',2],
+    ['Biblioteca','Tutorías',3], ['Plaza','Tutorías',4], ['Plaza','Rectorado',2],
+    ['Biblioteca','Plaza',2], ['Tutorías','Laboratorio',3]
+  ];
+  const turnos = ['Mañana','Tarde','Noche'];
+  const tipos = ['Académica','Administrativa','Salud'];
+  const niveles = ['Regular','Alto'];
+  const base = [[12,4,3],[8,15,5],[3,6,10]];
+  const mapa = new Grafo(lugares, caminos);
+  const ejemplo = { origen:'Entrada', tipo:'Salud', nivel:'Regular', turno:'Mañana', criterio:'bfs' };
+
+  // Cada hoja indica destino, servicio y una justificación visible.
+  function recomendar(tipo, nivel) {
+    if (!tipos.includes(tipo) || !niveles.includes(nivel)) throw Error('Solicitud inválida');
+    if (tipo === 'Salud')
+      return { destino:'Tópico', servicio:'Orientación en el tópico', razon:'El tópico recibe las consultas de salud del campus.' };
+    if (tipo === 'Administrativa')
+      return { destino:'Rectorado', servicio:nivel === 'Alto' ? 'Revisión de expediente' : 'Mesa de partes',
+        razon:'El rectorado gestiona los trámites. El nivel define la ventanilla.' };
+    if (nivel === 'Alto')
+      return { destino:'Tutorías', servicio:'Tutoría especializada', razon:'La consulta académica requiere apoyo de un tutor.' };
+    return { destino:'Biblioteca', servicio:'Consulta bibliográfica', razon:'La consulta regular se resuelve con recursos de biblioteca.' };
+  }
+  function planificar({origen,tipo,nivel,turno,criterio}) {
+    if (!turnos.includes(turno) || !['bfs','minutos'].includes(criterio)) throw Error('Turno o criterio inválido');
+    const decision = recomendar(tipo,nivel);
+    const bfs = mapa.ruta(origen, decision.destino, 'bfs');
+    const minutos = mapa.ruta(origen, decision.destino, 'minutos');
+    if (!bfs || !minutos) throw Error('No hay ruta disponible');
+    return { origen, tipo, nivel, turno, criterio, ...decision, bfs, minutos, ruta: criterio === 'bfs' ? bfs : minutos };
+  }
+  class Sistema {
+    constructor() {
+      this.flujo = base.map(fila => fila.slice());
+      this.cola = new Cola();
+      this.atendidas = new ListaEnlazada();
+      this.acciones = new Pila();
+      this.siguiente = 1;
+    }
+    registrar(datos) {
+      const plan = planificar(datos);
+      const ficha = { id:this.siguiente++, ...plan };
+      this.cola.encolar(ficha);
+      return ficha;
+    }
+    ajustar(ficha, delta) {
+      this.flujo[turnos.indexOf(ficha.turno)][tipos.indexOf(ficha.tipo)] += delta;
+    }
+    atender() {
+      const ficha = this.cola.desencolar();
+      if (!ficha) return null;
+      this.atendidas.insertar(ficha);
+      this.acciones.apilar(ficha);
+      this.ajustar(ficha, 1);
+      return ficha;
+    }
+    deshacer() {
+      const ficha = this.acciones.desapilar();
+      if (!ficha) return null;
+      this.atendidas.eliminar(ficha.id);
+      this.cola.reponer(ficha);
+      this.ajustar(ficha, -1);
+      return ficha;
+    }
+    resumen() {
+      const filas = this.flujo.map((fila,i) => ({turno:turnos[i],total:sumaRecursiva(fila)}));
+      return { total:sumaRecursiva(filas.map(f => f.total)), filas,
+        ranking:mergeSort(filas, (a,b) => b.total - a.total) };
+    }
+  }
+  return {ListaEnlazada,Cola,Pila,Grafo,Sistema,mergeSort,sumaRecursiva,planificar,recomendar,
+    lugares,caminos,turnos,tipos,niveles,ejemplo,mapa};
+})();
+if (typeof module !== 'undefined') module.exports = Campus;
+
+</script><script>
+'use strict';
+const ui = id => document.getElementById(id);
+const sistema = new Campus.Sistema();
+for (const [campo, valores] of Object.entries({
+  origen:Campus.lugares, tipo:Campus.tipos, turno:Campus.turnos, nivel:Campus.niveles
+})) {
+  for (const valor of valores) ui(campo).add(new Option(valor,valor));
+  ui(campo).value = Campus.ejemplo[campo];
+}
+function datos() {
+  return { origen:ui('origen').value, tipo:ui('tipo').value, turno:ui('turno').value,
+    nivel:ui('tipo').value === 'Salud' ? 'Regular' : ui('nivel').value,
+    criterio:ui('formulario').elements.criterio.value };
+}
+const coordenadas = {
+  Entrada:[81,183], Biblioteca:[226,65], Plaza:[325,180], Rectorado:[218,303],
+  Tutorías:[515,65], Laboratorio:[522,204], Tópico:[647,305]
+};
+function dibujar(plan) {
+  const ruta = plan.ruta.camino;
+  const activo = lugar => ruta.includes(lugar);
+  const trazos = [], etiquetas = [], nodos = [];
+  for (const [a,b,min] of Campus.caminos) {
+    const [x,y] = coordenadas[a], [u,v] = coordenadas[b];
+    const resaltar = activo(a) && activo(b) && Math.abs(ruta.indexOf(a)-ruta.indexOf(b)) === 1;
+    const color = resaltar ? '#007658' : '#a4b9af';
+    const cx = (x+u)/2, cy = (y+v)/2;
+    trazos.push('<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+color+'" stroke-width="'+(resaltar?8:4)+'"/>');
+    etiquetas.push('<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="'+(resaltar?'#00674e':'#fff')+'"/>'+
+      '<text x="'+cx+'" y="'+(cy+5)+'" font-size="15" fill="'+(resaltar?'white':'#425c58')+'">'+min+'</text>');
+  }
+  for (const [lugar,[x,y]] of Object.entries(coordenadas)) {
+    const ancho = lugar.length*9+28;
+    const color = activo(lugar) ? '#11493e' : '#fff';
+    const texto = activo(lugar) ? '#fff' : '#264544';
+    const r = lugar === plan.destino || lugar === plan.origen;
+    nodos.push('<g transform="translate('+x+' '+y+')">'+
+      '<rect x="'+(-ancho/2)+'" y="-19" width="'+ancho+'" height="38" rx="10" fill="'+color+'" stroke="'+(r?'#edb550':'#b6ccc1')+'" stroke-width="'+(r?4:1)+'"/>'+
+      '<text y="6" fill="'+texto+'" font-size="17">'+lugar+'</text></g>');
+  }
+  // Solo se generan etiquetas SVG a partir del mapa fijo.
+  ui('plano').innerHTML = '<defs><pattern id="puntos" width="18" height="18" patternUnits="userSpaceOnUse"><circle fill="#c6d7cd" cx="5" cy="5" r="1.3"/></pattern></defs>'+
+    '<rect width="730" height="374" fill="url(#puntos)"/><g text-anchor="middle" font-weight="600">'+trazos.join('')+etiquetas.join('')+nodos.join('')+'</g>';
+}
+function actualizar() {
+  const p = Campus.planificar(datos());
+  ui('campoNivel').hidden = p.tipo === 'Salud';
+  ui('servicio').textContent = p.servicio;
+  ui('razon').textContent = p.razon;
+  ui('trayecto').textContent = p.origen+' → '+p.destino;
+  ui('tiempo').textContent = p.ruta.minutos+' min';
+  ui('datoBfs').textContent = p.bfs.tramos+' / '+p.bfs.minutos+' min';
+  ui('datoMin').textContent = p.minutos.tramos+' / '+p.minutos.minutos+' min';
+  ui('metodo').textContent = (p.criterio === 'bfs' ? 'BFS' : 'Dijkstra')+' · '+p.ruta.tramos+(p.ruta.tramos===1?' tramo':' tramos');
+  ui('ruta').textContent = p.ruta.camino.join(' → ');
+  ui('orden').textContent = 'Orden de exploración · '+p.ruta.orden.join(' › ');
+  dibujar(p);
+}
+function elemento(tipo, texto) {
+  const el = document.createElement(tipo);
+  el.textContent = texto;
+  return el;
+}
+function listar(id, registros, vacio) {
+  const cont = ui(id);
+  cont.replaceChildren();
+  if (!registros.length) cont.append(elemento('p',vacio));
+  for (const f of registros) {
+    const fila = elemento('div','');
+    fila.className = 'ficha';
+    fila.append(elemento('strong','#'+f.id+' · '+f.destino), elemento('span',f.turno+' · '+f.ruta.minutos+' min'));
+    cont.append(fila);
+  }
+}
+function mostrarHistorial() {
+  const filtro = ui('buscar').value;
+  listar('historial',filtro ? [sistema.atendidas.buscar(Number(filtro))].filter(Boolean) : sistema.atendidas.recorrer(),
+    filtro ? 'No hay una ficha atendida con ese número.' : 'Aún no hay atenciones en esta sesión.');
+}
+function gestion() {
+  ui('cuenta').textContent = sistema.cola.longitud;
+  listar('cola',sistema.cola.recorrer(),'No hay solicitudes pendientes.');
+  ui('atender').disabled = !sistema.cola.longitud;
+  ui('deshacer').disabled = !sistema.acciones.cima();
+  mostrarHistorial();
+  const r = sistema.resumen();
+  ui('total').textContent = r.total+' atenciones';
+  ui('filas').replaceChildren();
+  r.filas.forEach(({turno,total},i) => {
+    const tr = document.createElement('tr');
+    tr.append(elemento('th',turno), ...[...sistema.flujo[i],total].map(x=>elemento('td',x)));
+    ui('filas').append(tr);
+  });
+  ui('ranking').replaceChildren();
+  for (const f of r.ranking) {
+    const fila = elemento('div',''), fondo = elemento('div',''), barra = elemento('i','');
+    fila.className = 'barra';
+    barra.style.width = (f.total/r.ranking[0].total*100)+'%';
+    fondo.append(barra);
+    fila.append(elemento('span',f.turno),fondo,elemento('b',f.total));
+    ui('ranking').append(fila);
+  }
+}
+function cambiar(esPlan, mensaje='') {
+  ui('vistaPlan').hidden = !esPlan;
+  ui('vistaGestion').hidden = esPlan;
+  ui('plan').setAttribute('aria-pressed', String(esPlan));
+  ui('gestion').setAttribute('aria-pressed', String(!esPlan));
+  ui('aviso').textContent = mensaje;
+  gestion();
+  window.scrollTo(0,0);
+}
+ui('plan').onclick = ui('volver').onclick = () => cambiar(true);
+ui('gestion').onclick = () => cambiar(false);
+ui('formulario').onchange = actualizar;
+ui('formulario').onsubmit = evento => {
+  evento.preventDefault();
+  const ficha = sistema.registrar(datos());
+  cambiar(false,'Ficha #'+ficha.id+' registrada. '+ficha.ruta.camino.join(' → ')+'.');
+};
+for (const op of ['atender','deshacer']) {
+  ui(op).onclick = () => {
+    const f = sistema[op]();
+    if (!f) return;
+    ui('buscar').value = '';
+    ui('aviso').textContent = 'Ficha #'+f.id+(op === 'atender'?' atendida en '+f.destino+'.':' devuelta al inicio de la cola.');
+    gestion();
+  };
+}
+ui('buscar').oninput = mostrarHistorial;
+actualizar();
+gestion();
+
+</script></body></html>

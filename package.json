@@ -1,0 +1,13 @@
+{
+  "name": "campusruta-ia",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Simulador de orientación y atención en un campus",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test tests/motor.test.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}

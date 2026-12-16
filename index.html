@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusRuta IA · Orientación y servicios</title><link rel="stylesheet" href="src/estilo.css">
+<script defer src="src/motor.js"></script><script defer src="src/interfaz.js"></script></head>
+<body>
+<header><div class="bar">
+  <strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25V10Q5 5 10 5H22V22H14" fill="none" stroke="#a8ecd6" stroke-width="3.5"/><g fill="#ffca71"><circle cx="5" cy="25" r="4"/><circle cx="22" cy="5" r="4"/></g></svg>CampusRuta <em>IA</em></strong>
+  <nav><button id="plan" aria-pressed="true">Planificador</button><button id="gestion" aria-pressed="false">Atención y flujo <span id="cuenta">0</span></button></nav>
+  <span class="demo">Campus simulado</span>
+</div></header>
+<main>
+<section id="vistaPlan">
+<div class="intro"><div><small>01 / Orientación</small><h1>¿A dónde necesitas ir?</h1></div><p>Elige tu consulta y compara dos rutas por el campus.</p></div>
+<div class="grid">
+<form id="formulario" class="panel">
+<label for="origen">Punto de partida</label><select id="origen"></select>
+<div class="dos"><div><label for="tipo">Consulta</label><select id="tipo"></select></div><div><label for="turno">Turno</label><select id="turno"></select></div></div>
+<div id="campoNivel"><label for="nivel">Complejidad de la consulta</label><select id="nivel"></select></div>
+<div class="reco"><small>Servicio recomendado</small><h2 id="servicio"></h2><p id="razon"></p></div>
+<fieldset><legend>Preferencia de ruta</legend>
+<label class="ruta"><input type="radio" name="criterio" value="bfs" checked>Menos tramos <b id="datoBfs"></b></label>
+<label class="ruta"><input type="radio" name="criterio" value="minutos">Menos minutos <b id="datoMin"></b></label></fieldset>
+<button class="principal" type="submit">Registrar solicitud <span aria-hidden="true">→</span></button>
+</form>
+<article class="panel mapa"><div class="cab"><h2 id="trayecto"></h2><b id="tiempo"></b></div>
+<svg id="plano" role="img" aria-label="Plano del campus con la ruta seleccionada" viewBox="0 0 730 374"></svg>
+<div class="pie"><small id="metodo"></small><p id="ruta"></p><div class="nota" id="orden"></div></div>
+</article>
+</div></section>
+<section id="vistaGestion" hidden>
+<div class="intro"><div><small>02 / Registro de servicios</small><h1>Atención y flujo</h1></div><button id="volver">+ Nueva solicitud</button></div>
+<div class="grid igual">
+<article class="panel"><h2>Cola de espera</h2><p>Las fichas se atienden en orden de llegada.</p>
+<div id="cola" class="lista"></div>
+<button class="principal" id="atender">Atender siguiente</button>
+<div class="cab historial"><h2>Historial de hoy</h2><button id="deshacer">Deshacer última</button></div>
+<label for="buscar">Buscar por número de ficha</label><input id="buscar" type="number" placeholder="Todas las atenciones" min="1">
+<div id="historial" class="lista"></div></article>
+<article class="panel"><div class="cab"><h2>Flujo por turno</h2><b id="total"></b></div>
+<p>Base de 66 atenciones simuladas más las de esta sesión.</p>
+<div class="tabla"><table><thead><tr><th>Turno</th><th>Acad.</th><th>Adm.</th><th>Salud</th><th>Total</th></tr></thead><tbody id="filas"></tbody></table></div>
+<h2 class="ranking">Demanda por turno</h2><div id="ranking"></div>
+<p class="nota">Merge sort ordena de mayor a menor. En empates conserva el orden del día.</p>
+</article></div>
+</section>
+<div id="aviso" role="status" aria-live="polite"></div>
+<footer>Datos ficticios · Los cambios duran hasta recargar la página. <span>Los números del plano indican minutos a pie.</span></footer>
+</main></body></html>
