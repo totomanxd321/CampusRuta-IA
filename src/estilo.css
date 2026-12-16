@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+:root{font:16px "Segoe UI",Arial,sans-serif;color:#132f33;background:#f4f6f3;--verde:#036856;--linea:#d6e0db}
+body,h1,h2,p,fieldset{margin:0}header{background:#103b38;color:white}
+.bar,main{max-width:1240px;padding:0 32px;margin:auto}
+.bar,.bar strong,nav,.cab,.intro,.dos,footer,.ruta,.ficha,.barra{display:flex;align-items:center;gap:12px}
+.bar,.intro,.cab,footer,.ficha{justify-content:space-between}
+.bar{min-height:76px}.bar strong{font-size:23px;letter-spacing:-.8px}.bar em{font-style:normal;color:#a8ecd6;margin-left:-6px}
+button,select,input{font:inherit;accent-color:var(--verde)}
+button{border:0;background:#e5f1ec;color:var(--verde);font-weight:600;border-radius:8px;padding:11px 15px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:hover:enabled{filter:brightness(.92)}
+:focus-visible{outline:3px solid #ea9b24;outline-offset:2px}
+nav{gap:2px}nav button{background:transparent;color:#d6ece5;font-size:15px}nav button[aria-pressed=true]{background:#2b5752;color:white}
+#cuenta{color:#ffd38c;margin-left:4px}.demo{color:#c2ded5;font-size:14px}
+.intro{margin:30px 0 24px;align-items:end}.intro p{margin-bottom:6px}
+small{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--verde);font-weight:700}
+h1{font-size:clamp(29px,3.3vw,41px);letter-spacing:-1.4px;margin-top:4px;line-height:1.2}
+h2{font-size:21px;letter-spacing:-.5px}p{color:#4a6262;line-height:1.5;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(335px, .96fr) minmax(0,2fr);gap:22px}.igual{grid-template-columns:1fr 1fr}
+.panel{border:1px solid var(--linea);border-radius:17px;background:white;box-shadow:0 4px 12px #15333304;padding:24px;min-width:0}
+label,legend{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+select,#buscar{width:100%;border:1px solid #b5c9c1;background:#fcfefd;border-radius:8px;color:#173531;padding:10px;font-size:15px}
+.dos{margin:16px 0;gap:10px}.dos div:first-child{flex:1.35}.dos div:last-child{flex:1}
+.reco{margin:17px 0;background:#e7f5ee;padding:16px 17px;border-radius:10px}
+.reco h2{margin:5px 0;font-size:20px}.reco p{font-size:14px}
+fieldset{border:0;min-width:0;padding:0}
+.ruta{gap:8px;font-weight:400;padding:10px 9px;border:1px solid var(--linea);border-radius:8px;cursor:pointer}
+.ruta:has(:checked){border-color:#00836c;background:#f4fbf8}.ruta b{margin-left:auto;color:var(--verde)}
+.principal{display:flex;justify-content:space-between;align-items:center;background:var(--verde);color:white;width:100%;margin-top:11px;padding:14px 17px}
+.mapa{display:flex;flex-direction:column;padding:0;overflow:hidden}.mapa .cab{padding:22px 25px}
+.cab b{color:#035e50;font-size:18px;white-space:nowrap}
+#plano{width:100%;flex:1;background:#eef3ed;display:block;min-height:0}
+.pie{padding:18px 25px}.pie p{margin:5px 0;color:#163d37;font-size:18px;font-weight:600}.nota,footer{color:#4b6361;font-size:14px;line-height:1.5}
+footer{padding:15px 0 23px;flex-wrap:wrap;gap:3px}#aviso:not(:empty){background:#fff0cc;padding:12px 16px;border-radius:10px;margin-top:14px}
+.igual h2+p,.igual .cab+p{margin-top:8px}.lista{max-height:215px;overflow:auto;margin:12px 0}
+.ficha{padding:10px 2px;border-bottom:1px solid var(--linea);font-size:14px}.ficha strong{font-size:16px}.ficha span{text-align:right}
+.historial{margin:24px 0 16px}.historial button{font-size:14px}
+.tabla{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;margin:17px 0}
+th,td{border-bottom:1px solid var(--linea);padding:12px 8px;font-size:15px}
+th:first-child{text-align:left}thead{color:#345951;background:#f1f6f4}td:last-child{font-weight:bold}
+.ranking{margin:10px 0 20px}.barra{margin-bottom:16px}.barra span{width:68px}.barra i{background:#239882;border-radius:4px;height:14px}.barra div{flex:1;background:#ecf3ef;border-radius:4px}.barra i{display:block}
+@media(max-width:920px){.bar,main{padding:0 17px}.grid{gap:14px}.demo,.intro p{display:none}.panel:not(.mapa){padding:17px}.igual{grid-template-columns:1fr}.mapa .cab{padding:18px}.pie{padding:16px}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.bar{padding-top:13px;flex-wrap:wrap;justify-content:center;padding-bottom:12px;gap:8px}.intro{margin:20px 0 15px}.intro button{font-size:13px;padding:9px}.mapa .cab h2{font-size:18px}nav button{font-size:14px}.pie p{font-size:16px}th,td{font-size:13px;padding:10px 5px}.cab{flex-wrap:wrap}.historial{gap:6px}footer{font-size:12px}}
