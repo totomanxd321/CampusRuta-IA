@@ -8,7 +8,7 @@ Algoritmo y Estructura de Datos Basados en Inteligencia Artificial
 | Estudiante | Anthony Fernando Alcantara Valencia |
 | Correo institucional | 70263264@mail.isil.pe |
 | Docente | Wilder Julio Espinoza Bravo |
-| Video de sustentación en YouTube | Pendiente de publicación |
+| Video de sustentación en YouTube | [Ver sustentación de CampusRuta IA](https://youtu.be/4ITCKddERAw) |
 
 **[Informe final y solicitud de evaluación individual](docs/Informe-tecnico.pdf)** · [Descargar la demo sin instalación](https://github.com/totomanxd321/CampusRuta-IA/raw/refs/heads/main/CampusRuta-IA-Demo.html) · [Descargar el proyecto completo](https://github.com/totomanxd321/CampusRuta-IA/archive/refs/heads/main.zip)
 
